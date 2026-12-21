@@ -1,0 +1,17 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0">
+  <modelVersion>4.0.0</modelVersion>
+  <parent>
+    <groupId>io.github.shoppingnpc</groupId>
+    <artifactId>tva</artifactId>
+    <version>0.1.0-SNAPSHOT</version>
+  </parent>
+  <artifactId>tva-governance</artifactId>
+  <name>时间管理局 · 审计与恢复</name>
+  <dependencies>
+    <dependency>
+      <groupId>io.github.shoppingnpc</groupId>
+      <artifactId>temporal-common</artifactId>
+      <version>${project.version}</version>
+    </dependency>
+  </dependencies>
+</project>

@@ -1,0 +1,10 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0">
+  <modelVersion>4.0.0</modelVersion>
+  <parent>
+    <groupId>io.github.shoppingnpc</groupId>
+    <artifactId>tva</artifactId>
+    <version>0.1.0-SNAPSHOT</version>
+  </parent>
+  <artifactId>temporal-common</artifactId>
+  <name>时间线公共模型</name>
+</project>
