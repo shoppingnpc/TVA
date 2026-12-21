@@ -1,0 +1,32 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0">
+  <modelVersion>4.0.0</modelVersion>
+  <parent>
+    <groupId>io.github.shoppingnpc</groupId>
+    <artifactId>tva</artifactId>
+    <version>0.1.0-SNAPSHOT</version>
+  </parent>
+  <artifactId>temporal-demo</artifactId>
+  <name>世界树 · 日志分析实验</name>
+  <dependencies>
+    <dependency>
+      <groupId>io.github.shoppingnpc</groupId>
+      <artifactId>temporal-common</artifactId>
+      <version>${project.version}</version>
+    </dependency>
+    <dependency>
+      <groupId>io.github.shoppingnpc</groupId>
+      <artifactId>kang-control</artifactId>
+      <version>${project.version}</version>
+    </dependency>
+    <dependency>
+      <groupId>io.github.shoppingnpc</groupId>
+      <artifactId>loki-engine</artifactId>
+      <version>${project.version}</version>
+    </dependency>
+    <dependency>
+      <groupId>io.github.shoppingnpc</groupId>
+      <artifactId>tva-governance</artifactId>
+      <version>${project.version}</version>
+    </dependency>
+  </dependencies>
+</project>

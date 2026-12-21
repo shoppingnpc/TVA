@@ -13,6 +13,7 @@
     <module>kang-control</module>
     <module>loki-engine</module>
     <module>tva-governance</module>
+    <module>temporal-demo</module>
   </modules>
   <build>
     <plugins>

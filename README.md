@@ -7,7 +7,7 @@ _Run once. Branch anywhere._
 
 这是 TVA 想解决的问题。我们把一次工作流称为一条「时间线」，把能再次使用的中间结果保存为「快照」。
 
-> 当前进度：Java 21 多模块工程骨架。已定义时间线模型和三个模块的接口。下图是目标体验，尚未接入模型或实现任务执行。
+> 当前进度：Java 21 本地演示可运行。使用内存快照和模拟日志，按规则统计，不调用 AI。
 
 ## 第一场实验 · 同一份数据，两种判断
 
@@ -30,20 +30,40 @@ flowchart TD
 
 三个模块共用[时间线模型](temporal-common)，先在一个进程内协作。界面规划见[控制台](temporal-console)。
 
-## 本地编译
+## 运行时间剧场
 
-安装 JDK 21 和 Maven 3.9，在仓库根目录执行：
+安装 JDK 21，在项目根目录运行。无需数据库、模型密钥或 Maven。
+
+Linux、macOS 或 Git Bash：
 
 ```bash
-mvn clean verify
+sh run.sh
 ```
 
-当前只构建 Java 模块，无需模型密钥或数据库。暂未提供 Web 服务。
+Windows PowerShell：
+
+```powershell
+$src = (Get-ChildItem -Recurse -Filter *.java).FullName
+New-Item -ItemType Directory -Force target/classes | Out-Null
+javac -encoding UTF-8 -d target/classes $src
+java -cp target/classes io.github.shoppingnpc.tva.demo.Demo
+```
+
+[演示入口](temporal-demo/src/main/java/io/github/shoppingnpc/tva/demo/Demo.java) 读取三条内置记录，保存快照后清空原列表。四条分支依次运行，每次调度预扣 10 点模拟额度，初始额度为 30 点。
+
+| 分支 | 预期结果 | 剩余额度 |
+| --- | --- | --- |
+| 慢查询 | 命中 2 条 | 20 |
+| 异常演练 | 模拟超时，保留失败事件 | 10 |
+| 线程等待 | 命中 1 条 | 0 |
+| 超额演练 | 调度前拒绝 | 0 |
+
+程序自动检查快照复用、凭证防重、主线不变、失败隔离和回放消耗。最后应显示「自检通过」。事件仅保留到进程退出。使用 Maven 3.9 时可另执行 `mvn clean verify` 编译各模块。
 
 ## 开发路线
 
 - [x] 划分模块，约定调度、分支与历史查询接口
-- [ ] 用本地模拟执行器跑通一条主线和两条分支
+- [x] 用本地模拟执行器跑通一条主线和两条分支
 - [ ] 持久化快照，支持失败重试与历史回放
 - [ ] 接入模型，按分支统计耗时与额度消耗
 
