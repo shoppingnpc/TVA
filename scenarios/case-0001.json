@@ -1,0 +1,20 @@
+{
+  "id": "CASE-0001",
+  "version": 1,
+  "title": "迟到七分钟",
+  "location": "伦敦",
+  "storyStart": "1998-10-17T08:30:00+01:00",
+  "baseline": "工程师准时出门，乘上原定列车，未与研究员相遇。",
+  "redlineBp": 10000,
+  "resetDurationMs": 10000,
+  "steps": [
+    {"atMs": 0, "deviationBp": 70, "text": "工程师晚出门七分钟。"},
+    {"atMs": 8000, "deviationBp": 400, "text": "原定列车已经离站。"},
+    {"atMs": 16000, "deviationBp": 1300, "text": "在下一班车上，他认出邻座笔记里的一段信号。", "evidence": "E1"},
+    {"atMs": 26000, "deviationBp": 3500, "text": "两人搭起接收器，重复收到一段七分钟的脉冲。"},
+    {"atMs": 37000, "deviationBp": 6200, "text": "脉冲来自尚未运行的实验设备。", "evidence": "E2"},
+    {"atMs": 46000, "deviationBp": 8900, "text": "解码完成。信号包含本终端的编号。", "evidence": "E3"},
+    {"atMs": 54000, "deviationBp": 9900, "text": "分支内出现反向观测请求。"},
+    {"atMs": 60000, "deviationBp": 10000, "text": "接收器锁定本终端，分支越过红线。"}
+  ]
+}
