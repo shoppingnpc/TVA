@@ -12,3 +12,12 @@ CREATE TABLE IF NOT EXISTS run_event (
 CREATE TABLE IF NOT EXISTS command_receipt (
   id uuid PRIMARY KEY, request_key text NOT NULL, code int, response text
 );
+CREATE INDEX IF NOT EXISTS unpublished_events ON run_event(recorded_at, run_id, seq)
+    WHERE published_at IS NULL;
+CREATE TABLE IF NOT EXISTS case_archive (
+  run_id uuid PRIMARY KEY REFERENCES case_run,
+  last_seq int NOT NULL,
+  outcome text NOT NULL,
+  closed_ms bigint NOT NULL
+);
+CREATE INDEX IF NOT EXISTS archive_order ON case_archive(closed_ms DESC);

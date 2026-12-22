@@ -9,7 +9,9 @@ _Run once. Branch anywhere._
 
 [值班手册（含结局）](docs/case-0001.md) · [架构与工作流程](docs/architecture.md) · [案件数据](scenarios/case-0001.json)
 
-> 首案已支持 Java 21 引擎、Spring Boot API 与 PostgreSQL。当前通过 HTTP 操作，Pulsar 和网页终端待接入。
+> 首案已支持 Java 21 引擎、Spring Boot API 与 PostgreSQL。已支持 Pulsar 双订阅和 WebSocket 断线补读。网页终端待开发。
+
+[实时事件流 · 启动与联调](docs/live.md)
 
 ## 接手案件（Windows PowerShell）
 
@@ -107,7 +109,8 @@ java -cp target/classes io.github.shoppingnpc.tva.demo.Demo
 - [x] 定义第一案的剧本、重置规则与验收用例
 - [x] 实现案件引擎和可控时钟测试
 - [x] 接入 Spring Boot 与 PostgreSQL，支持案件恢复和回放
-- [ ] 用 Pulsar 分发实时事件与结案消息
+- [x] 用 Pulsar 分发实时事件与结案消息
+- [x] WebSocket 实时推送和按序号续接
 - [ ] 实现中文监控终端与证据对照
 
 [早期日志实验设计](docs/design.md)

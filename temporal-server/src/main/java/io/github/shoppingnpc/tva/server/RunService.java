@@ -125,7 +125,15 @@ public class RunService {
     }
 
     public String archive() {
+        // 档案异步生成，索引尚未到达时仍可查询已结案运行。
         return "[" + String.join(",",db.queryForList(
-                "select snapshot from case_run where next_due is null order by started desc limit 100",String.class)) + "]";
+                """
+                select r.snapshot from case_run r
+                left join case_archive a on a.run_id=r.id
+                where r.next_due is null
+                order by coalesce(a.closed_ms, (select max(occurred_ms) from run_event e
+                                                where e.run_id=r.id)) desc
+                limit 100
+                """, String.class)) + "]";
     }
 }
