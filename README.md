@@ -9,7 +9,45 @@ _Run once. Branch anywhere._
 
 [值班手册（含结局）](docs/case-0001.md) · [架构与工作流程](docs/architecture.md) · [案件数据](scenarios/case-0001.json)
 
-> 当前可运行的是下方 Java 21 日志分析演示。首案已完成规则与剧本设计，案件引擎、Pulsar 和网页终端尚待实现。
+> 首案已支持 Java 21 引擎、Spring Boot API 与 PostgreSQL。当前通过 HTTP 操作，Pulsar 和网页终端待接入。
+
+## 接手案件（Windows PowerShell）
+
+在本机 PostgreSQL 创建由 tva 用户拥有的空库 tva。服务默认仅监听本机，启动时自动建表。可用 SPRING_DATASOURCE_URL 和 SPRING_DATASOURCE_USERNAME 覆盖地址与用户名。使用 JDK 21 和 Maven 3.9，在根目录运行：
+
+```powershell
+$env:TVA_DB_PASSWORD = Read-Host "本地数据库密码"
+mvn clean package
+java -jar temporal-server/target/temporal-server-0.1.0-SNAPSHOT.jar
+```
+
+另开 PowerShell，接手后立刻开始计时。每次新操作换一个 commandId，同一请求重试保留原值。
+
+```powershell
+$api = "http://localhost:8080/api"
+$body = @{caseId="CASE-0001"; commandId=[guid]::NewGuid().ToString()} | ConvertTo-Json
+$r = Invoke-RestMethod "$api/runs" -Method Post -ContentType application/json -Body $body
+$url = "$api/runs/$($r.runId)"
+Invoke-RestMethod $url
+$cmd = @{commandId=[guid]::NewGuid().ToString()} | ConvertTo-Json
+Invoke-RestMethod "$url/reset" -Method Post -ContentType application/json -Body $cmd
+Start-Sleep 11
+Invoke-RestMethod "$url/events?after=0"
+Invoke-RestMethod "$api/archive"
+```
+
+时间字段用 Unix 毫秒，atMs 为相对时间。归档直接读最近 100 轮结案快照。事件回放只读取已提交记录。短剧本按开始时间与重置时刻重新推演，后台每 250 毫秒扫描，停机期间经过的时间也计入。
+
+### 验证
+
+- 服务启动后运行 `python tests/api.py`，验证幂等、并发、结案与归档。出现等待提示后可重启应用，需在 15 秒内恢复。
+- 引擎边界测试独立运行。打包后在 PowerShell 执行：
+
+```powershell
+mvn -pl temporal-server -am install
+mvn -pl temporal-server dependency:copy-dependencies
+java -cp "temporal-server/target/dependency/*" tests/EngineCheck.java
+```
 
 ## 第一场实验 · 同一份数据，两种判断
 
@@ -45,7 +83,7 @@ sh run.sh
 Windows PowerShell：
 
 ```powershell
-$src = (Get-ChildItem -Recurse -Filter *.java).FullName
+$src = (Get-ChildItem temporal-common,kang-control,loki-engine,tva-governance,temporal-demo -Recurse -Filter *.java).FullName
 New-Item -ItemType Directory -Force target/classes | Out-Null
 javac -encoding UTF-8 -d target/classes $src
 java -cp target/classes io.github.shoppingnpc.tva.demo.Demo
@@ -67,8 +105,8 @@ java -cp target/classes io.github.shoppingnpc.tva.demo.Demo
 - [x] 划分模块，约定调度、分支与历史查询接口
 - [x] 用本地模拟执行器跑通一条主线和两条分支
 - [x] 定义第一案的剧本、重置规则与验收用例
-- [ ] 实现案件引擎和可控时钟测试
-- [ ] 接入 Spring Boot 与 PostgreSQL，支持案件恢复和回放
+- [x] 实现案件引擎和可控时钟测试
+- [x] 接入 Spring Boot 与 PostgreSQL，支持案件恢复和回放
 - [ ] 用 Pulsar 分发实时事件与结案消息
 - [ ] 实现中文监控终端与证据对照
 
